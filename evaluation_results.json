@@ -1,0 +1,48 @@
+{
+  "model": "E:/run/runs/exp6_5_yolov5n_geoapprox/weights/best.pt",
+  "backend": "legacy_yolov5",
+  "timestamp": "2026-04-25T12:44:52.701915",
+  "weather_results": {
+    "clear": {
+      "mAP50": 0.9346084279370749,
+      "mAP50-95": 0.6830145165121243,
+      "Precision": 0.9486773794835505,
+      "Recall": 0.9092651757188498,
+      "weather": "clear",
+      "image_count": 1565
+    },
+    "fog": {
+      "mAP50": 0.9419529301107792,
+      "mAP50-95": 0.6780551312596177,
+      "Precision": 0.9520170508921302,
+      "Recall": 0.9041533546325878,
+      "weather": "fog",
+      "image_count": 1565
+    },
+    "rain": {
+      "mAP50": 0.9138454626750866,
+      "mAP50-95": 0.62877353673832,
+      "Precision": 0.9360074511988848,
+      "Recall": 0.8691976630233833,
+      "weather": "rain",
+      "image_count": 1565
+    },
+    "original": {
+      "mAP50": 0.9317921864240883,
+      "mAP50-95": 0.6576149567014404,
+      "Precision": 0.929507008415923,
+      "Recall": 0.8837060702875399,
+      "weather": "original",
+      "image_count": 1565
+    }
+  },
+  "test_results": {
+    "mAP50": 0.9317921864240883,
+    "mAP50-95": 0.6576149567014404,
+    "Precision": 0.929507008415923,
+    "Recall": 0.8837060702875399,
+    "dataset": "test_original",
+    "image_count": 1565,
+    "labels_copied": 1565
+  }
+}
