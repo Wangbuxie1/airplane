@@ -1,130 +1,135 @@
-# Airplane Detection Agent (YOLOv5)
+# Airplane Detection Agent
 
-一个基于 YOLOv5 的飞机目标检测项目，并结合 AI/Agent 工作流实现训练实验的自动化迭代。  
-项目目标：提升目标检测模型在真实数据上的训练效率、复现能力和调参质量。
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![YOLOv11](https://img.shields.io/badge/YOLO-v11-green.svg)](https://github.com/ultralytics/ultralytics)
 
----
+An AI-powered airplane and runway detection system built on YOLOv11, featuring automated training workflows, weather synthesis augmentation, and a real-time web interface for image/video detection.
 
-## 1. 项目背景与核心痛点
-
-在传统目标检测训练流程中，常见问题包括：
-
-- **实验效率低**：手动修改参数、重复运行命令，迭代慢；
-- **结果难复现**：训练配置、数据版本、环境差异导致实验不可复现；
-- **调参成本高**：缺乏结构化对比，难以快速定位有效策略；
-- **质量回归慢**：模型回退时定位原因困难。
-
-本项目通过引入 Agent 化流程，尽量实现“任务拆解 → 实验执行 → 评估分析 → 下一轮建议”的闭环。
+一个基于 YOLOv11 的飞机与跑道目标检测项目，支持天气合成数据增强、自动化训练实验迭代，以及实时 Web 检测界面。
 
 ---
 
-## 2. 主要能力
+## Features
 
-- 基于 YOLOv5 完成飞机目标检测训练与评估；
-- 自动记录训练参数与结果指标（如 mAP / Recall / Loss）；
-- 支持多组参数实验的批量执行与横向对比；
-- 支持将实验过程沉淀为可追踪日志，提升复现性；
-- 可扩展为多 Agent 协作流程（任务解析、实验编排、结果归因、策略建议）。
+- **Real-time Detection** - Detect airplanes and runways in images and videos via a Flask web app
+- **Weather Synthesis** - Automated data augmentation with weather effects (rain, fog, snow)
+- **Multiple Training Experiments** - Baseline, CBAM, CIoU, Transformer, and custom architectures
+- **Agent Workflow** - Automated experiment execution, evaluation, and strategy iteration
+- **Video Stream Detection** - Real-time MJPEG streaming with progress overlay
+- **Batch Processing** - Multi-file upload with parallel detection
 
----
+## Project Structure
 
-## 3. 项目结构（示例）
-
-```text
-run/
-├─ third_party/
-│  └─ yolov5/
-│     ├─ train.py
-│     ├─ val.py
-│     ├─ detect.py
-│     └─ runs/
-│        ├─ train/exp*/
-│        ├─ val/exp*/
-│        └─ detect/exp*/
-├─ datasets/                 # 本地数据（建议不上传）
-├─ README.md
-└─ .gitignore
+```
+airplane/
+├── app.py                          # Flask web application
+├── train_baseline_yolo11.py        # Baseline YOLOv11 training
+├── train_exp2_cbam.py              # CBAM attention experiment
+├── train_exp3_ciou.py              # CIoU loss experiment
+├── train_exp4_transformer.py       # Transformer experiment
+├── train_exp5.py                   # Experiment 5
+├── train_exp6_5.py                 # Experiment 6.5
+├── step1_convert_labels.py         # Label conversion utility
+├── step2_original_images.py        # Original image processing
+├── step2_weather_synthesis.py      # Weather augmentation
+├── step3_make_yaml.py              # Dataset YAML generator
+├── tools_compute_anchors_exp6.py   # Anchor computation tool
+├── evaluate_weather_and_test.py    # Weather evaluation & testing
+├── evaluation_results.json         # Evaluation metrics
+├── requirements.txt                # Python dependencies
+├── LICENSE                         # MIT License
+└── CONTRIBUTING.md                 # Contribution guidelines
 ```
 
----
+## Quick Start
 
-## 4. 环境准备
+### Prerequisites
 
-> 建议 Python 3.8+，并使用虚拟环境。
+- Python 3.8+
+- pip
+
+### Installation
 
 ```bash
-# 1) 创建并激活虚拟环境（示例）
+# Clone the repository
+git clone https://github.com/Wangbuxie1/airplane.git
+cd airplane
+
+# Create virtual environment
 python -m venv .venv
 .\.venv\Scripts\activate
 
-# 2) 安装依赖（在 yolov5 目录）
-cd third_party/yolov5
+# Install dependencies
 pip install -r requirements.txt
 ```
 
----
-
-## 5. 训练与评估
-
-### 5.1 开始训练（示例）
+### Run the Web App
 
 ```bash
-cd third_party/yolov5
-python train.py --img 640 --batch 16 --epochs 100 --data data/airplane.yaml --weights yolov5s.pt --name airplane_exp
+python app.py
 ```
 
-### 5.2 验证评估（示例）
+Access the detection interface at `http://localhost:5000`
+
+### Training
 
 ```bash
-python val.py --data data/airplane.yaml --weights runs/train/airplane_exp/weights/best.pt --img 640
+# Baseline training
+python train_baseline_yolo11.py
+
+# CBAM attention experiment
+python train_exp2_cbam.py
+
+# CIoU loss experiment
+python train_exp3_ciou.py
 ```
 
-### 5.3 推理测试（示例）
+### Weather Augmentation
 
 ```bash
-python detect.py --weights runs/train/airplane_exp/weights/best.pt --source path/to/images --img 640
+# Step 1: Convert labels
+python step1_convert_labels.py
+
+# Step 2: Apply weather synthesis
+python step2_weather_synthesis.py
+
+# Step 3: Generate dataset YAML
+python step3_make_yaml.py
 ```
 
----
+## API Endpoints
 
-## 6. 日志与产物位置
+| Endpoint | Method | Description |
+|---|---|---|
+| `/` | GET | Web interface |
+| `/detect` | POST | Batch image/video detection |
+| `/video_feed/<id>` | GET | Real-time video stream |
+| `/detect_video_stream` | POST | Upload & stream video detection |
+| `/detect_camera_stream` | POST | Camera RTSP stream detection |
+| `/history` | GET | Detection history |
+| `/stats` | GET | Processing statistics |
+| `/reset` | POST | Clear uploaded files |
 
-常见训练日志和结果文件位于：
+## Tech Stack
 
-- `third_party/yolov5/runs/train/exp*/results.csv`
-- `third_party/yolov5/runs/train/exp*/results.png`
-- `third_party/yolov5/runs/train/exp*/opt.yaml`
-- `third_party/yolov5/runs/train/exp*/weights/best.pt`
+- **Detection**: YOLOv11 (Ultralytics)
+- **Web Framework**: Flask
+- **Image Processing**: OpenCV, Pillow
+- **Data Augmentation**: Custom weather synthesis pipeline
 
-这些文件可用于实验对比、复现和活动申请材料提交（截图/录屏）。
+## Contributing
 
----
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-## 7. Agent 工作流说明（可用于活动申报）
+## License
 
-本项目采用“长链推理 + 多阶段协作”的 AI 工作流思路：
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-1. **目标解析**：将自然语言目标转为可执行训练约束（精度、速度、资源）；
-2. **配置理解**：读取训练脚本/超参并识别当前策略；
-3. **实验编排**：自动生成参数组合并批量执行；
-4. **结果归因**：汇总关键指标并分析收益来源；
-5. **策略迭代**：输出下一轮调参建议，形成闭环。
+## Roadmap
 
-该流程显著降低人工试错成本，提升实验效率与结论质量。
-
----
-
-## 8. 注意事项
-
-- 请勿将大型数据集、模型权重（如 `*.pt`）直接上传到 GitHub；
-- 建议在 `.gitignore` 中排除 `runs/`、`weights/`、`datasets/` 等目录；
-- 若需共享模型文件，建议使用网盘或模型仓库链接。
-
----
-
-## 9. 后续计划
-
-- 增加自动化实验报告导出（参数-指标对照表）；
-- 增加失败实验自动诊断提示；
-- 增加多模型对比（如 yolov5s/m/l）统一评测面板。
-
+- [ ] Automated experiment report export (parameter-metrics comparison)
+- [ ] Failed experiment auto-diagnosis
+- [ ] Multi-model comparison dashboard (YOLOv11n/s/m/l)
+- [ ] Docker containerization
+- [ ] REST API documentation with Swagger

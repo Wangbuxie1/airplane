@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+runs/
+datasets/
+weights/*.pt
+uploads/
+web_outputs/
+web/history.json
+
+# Large files
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+
+# Logs
+*.log
+wandb/
